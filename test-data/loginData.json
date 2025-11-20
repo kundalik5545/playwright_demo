@@ -1,0 +1,46 @@
+{
+    "validUser": {
+        "username": "Admin",
+        "password": "admin123"
+    },
+    "negativeScenarios": [
+        {
+            "description": "incorrect username",
+            "username": "WrongUser",
+            "password": "admin123",
+            "expectedError": "Invalid credentials",
+            "errorType": "global"
+        },
+        {
+            "description": "incorrect password",
+            "username": "Admin",
+            "password": "WrongPassword",
+            "expectedError": "Invalid credentials",
+            "errorType": "global"
+        },
+        {
+            "description": "missing username",
+            "username": "",
+            "password": "admin123",
+            "expectedError": "Required",
+            "errorType": "field"
+        },
+        {
+            "description": "missing password",
+            "username": "Admin",
+            "password": "",
+            "expectedError": "Required",
+            "errorType": "field"
+        },
+        {
+            "description": "SQL injection attempt",
+            "username": "Admin",
+            "password": "' OR '1'='1",
+            "expectedError": "Invalid credentials",
+            "errorType": "global"
+        }
+    ],
+    "messages": {
+        "invalidCredentials": "Invalid credentials"
+    }
+}
